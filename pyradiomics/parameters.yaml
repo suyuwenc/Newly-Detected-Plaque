@@ -1,0 +1,50 @@
+imageType:
+  Original: {}
+  # LoG produces no images when sigma is unspecified.
+  LoG: {}
+  Wavelet:
+    wavelet: coif1
+    level: 1
+    start_level: 0
+
+# Empty lists select all nondeprecated features of each class.
+# With force2D disabled, shape2D produces no features for 3D masks.
+featureClass:
+  firstorder: []
+  glcm: []
+  gldm: []
+  glrlm: []
+  glszm: []
+  ngtdm: []
+  shape: []
+  shape2D: []
+
+setting:
+  # Input, mask validation and diagnostic information
+  label: 1
+  minimumROIDimensions: 2
+  minimumROISize: null
+  correctMask: false
+  additionalInfo: true
+
+  # Intensity and spatial processing
+  normalize: false
+  normalizeScale: 1
+  removeOutliers: null
+  resampledPixelSpacing: null
+  interpolator: sitkBSpline  # Inactive when resampledPixelSpacing is null
+  preCrop: false
+  padDistance: 5
+  resegmentRange: null
+  resegmentMode: absolute
+  resegmentShape: false
+
+  # Discretization and texture matrices
+  binWidth: 25  # HU for original CT and coefficient units for wavelet images
+  distances: [1]
+  force2D: false
+  force2Ddimension: 0
+  voxelArrayShift: 0
+  symmetricalGLCM: true
+  weightingNorm: null
+  gldm_a: 0
